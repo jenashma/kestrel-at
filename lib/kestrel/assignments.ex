@@ -69,6 +69,22 @@ defmodule Kestrel.Assignments do
     |> Repo.all()
   end
 
+  @doc """
+  Splits the list of assignments into the Available Now, Upcoming, and Complete sections. Sorts by a priority field inside those segments, containerizes based on that priority split, and sorts inside the priority containers.
+
+  ## Returns
+
+  - filter_assignments(:available) => {list_by_priority_value, list_by_due_date}
+  - filter_assignments(:upcoming) => list_by_unlock_date
+  - filter_assignments(:completed) => list_by_due_date
+
+  ## Examples
+      iex> filter_assignments(:available, assignments, now)
+      {[{available-by-priority-1, [%Assignment{}, ...]}, ...], [{available-by-due-date-2025-12-31, [%Assignment{}, ...]}, ...]}
+
+      iex> filter
+
+  """
   def filter_assignments(:available, assignments, now) do
     {priority_raw, date_raw} =
       assignments

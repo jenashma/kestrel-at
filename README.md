@@ -22,7 +22,7 @@ In Progress:
 - Assignment steps expand/collapse functionality
 - Priority-based layout and min card adjustments
 
-A live MVP/prototype/proof-of-concept called Sage is available at sage-at.com. There is no test data available, so you must register for an account and enter your own data. I have been using this live prototype for my actual live assignment tracking for several months and I'm very happy that I'm not using a Python script like I was before.
+A live MVP/prototype/proof-of-concept called Sage is available at sage-at.com. I have been using this live prototype for my actual assignment tracking for several months and I'm very happy that I'm not using a Python script like I was before. I've set up a demo user account with some dummy data. The email and password for the demo account are demo@email.com and DemoPassword! The account is wiped and reset daily at 2:00 am CST.
 
 ## Screenshots
 
