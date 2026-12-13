@@ -18,9 +18,7 @@ defmodule KestrelWeb.MinCard do
       <div class="data">
         <p class="assignment_name">{@assignment.name}</p>
         
-        <p class="due_date">
-          {"Due: #{if @connected, do: format_date(@assignment.due_date, @user_time_zone), else: ""}"}
-        </p>
+        <p class="due_date">{"Due: #{@assignment.due_date}"}</p>
         
         <div class="code_and_steps">
           <p class="course_code">{@assignment.course_code}</p>

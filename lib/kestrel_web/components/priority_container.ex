@@ -22,7 +22,6 @@ defmodule KestrelWeb.PriorityContainer do
           module={MinCard}
           assignment={a}
           connected={@connected}
-          user_time_zone={@user_time_zone}
         />
       </div>
     </div>
