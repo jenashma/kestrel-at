@@ -13,7 +13,7 @@ defmodule Kestrel.Repo.Migrations.CreateAssignments do
       add :topic, :string
       add :is_prioritized, :boolean, default: false, null: false
       add :priority, :float
-      add :group, :integer
+      add :group_id, :integer
       add :due_date, :utc_datetime, null: false
       add :unlock_date, :utc_datetime, null: false
       add :submission_method, :string

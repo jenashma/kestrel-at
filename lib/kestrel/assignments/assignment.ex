@@ -8,9 +8,9 @@ defmodule Kestrel.Assignments.Assignment do
   schema "assignments" do
     field :name, :string
     field :topic, :string
-    field :is_prioritized, :boolean
+    field :is_prioritized, :boolean, default: false
     field :priority, :float
-    field :group, :integer
+    field :group_id, :integer
     field :due_date, :utc_datetime
     field :unlock_date, :utc_datetime
     field :submission_method, :string
@@ -33,7 +33,7 @@ defmodule Kestrel.Assignments.Assignment do
       :topic,
       :is_prioritized,
       :priority,
-      :group,
+      :group_id,
       :due_date,
       :unlock_date,
       :submission_method,

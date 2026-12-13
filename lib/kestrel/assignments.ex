@@ -16,8 +16,7 @@ defmodule Kestrel.Assignments do
 
   ## Parameters
 
-  - `user` - A `%Kestrel.Accounts.User{}` struct representing the
-    authenticated user whose assignments to fetch.
+  - `user` - A `%Kestrel.Accounts.User{}` struct representing the authenticated user whose assignments need to be fetched.
 
   ## Returns
 
@@ -56,7 +55,7 @@ defmodule Kestrel.Assignments do
       name: a.name,
       is_prioritized: a.is_prioritized,
       priority: a.priority,
-      group: a.group,
+      group_id: a.group_id,
       due_date: a.due_date,
       unlock_date: a.unlock_date,
       notes: a.notes,
@@ -72,6 +71,12 @@ defmodule Kestrel.Assignments do
   @doc """
   Splits the list of assignments into the Available Now, Upcoming, and Complete sections. Sorts by a priority field inside those segments, containerizes based on that priority split, and sorts inside the priority containers.
 
+  ## Parameters
+
+  - `atom` - an atom declaring the assignment grouping. Valid options are `:available`, `:upcoming`, and `completed`.
+  - `assignments` - the list of assignment structs to filter.
+  - `now` - the UTC datetime captured by the caller.
+
   ## Returns
 
   - filter_assignments(:available) => {list_by_priority_value, list_by_due_date}
@@ -79,11 +84,9 @@ defmodule Kestrel.Assignments do
   - filter_assignments(:completed) => list_by_due_date
 
   ## Examples
+
       iex> filter_assignments(:available, assignments, now)
       {[{available-by-priority-1, [%Assignment{}, ...]}, ...], [{available-by-due-date-2025-12-31, [%Assignment{}, ...]}, ...]}
-
-      iex> filter
-
   """
   def filter_assignments(:available, assignments, now) do
     {priority_raw, date_raw} =
