@@ -13,15 +13,20 @@ defmodule KestrelWeb.AssignmentsLive.Index do
 
     assignments = Assignments.list_assignments(user)
     now = DateTime.utc_now()
+    user_time_zone = get_connect_params(socket)["time_zone"] || "UTC"
+
+    assignments =
+      Enum.map(assignments, fn a ->
+        local_unlock = DateTime.shift_zone!(a.unlock_date, user_time_zone)
+        local_due = DateTime.shift_zone!(a.due_date, user_time_zone)
+        %{a | unlock_date: local_unlock, due_date: local_due}
+      end)
 
     {available_by_priority, available_by_due_date} =
       Assignments.filter_assignments(:available, assignments, now)
 
     upcoming = Assignments.filter_assignments(:upcoming, assignments, now)
     completed = Assignments.filter_assignments(:completed, assignments, now)
-
-    # The user's time zone according to their params.
-    user_time_zone = get_connect_params(socket)["time_zone"] || "UTC"
 
     socket =
       socket
