@@ -32,9 +32,7 @@ h2 {
     max-width: 1300px;
 }
 
-#available_now_list,
-#upcoming_list,
-#completed_list {
+.group_container {
     display: flex;
     flex-wrap: wrap;
     /* justify-content: left; */

@@ -51,6 +51,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            group="priority_available"
           />
         <% end %>
       </div>
@@ -62,6 +63,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            group="date_available"
           />
         <% end %>
       </div>
@@ -75,6 +77,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            group="upcoming"
           />
         <% end %>
       </div>
@@ -88,6 +91,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            group="completed"
           />
         <% end %>
       </div>
