@@ -35,6 +35,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
       |> assign(:upcoming, upcoming)
       |> assign(:completed, completed)
       |> assign(:connected, connected?(socket))
+      |> assign(:user_time_zone, user_time_zone)
 
     {:ok, socket}
   end
@@ -51,6 +52,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            user_time_zone={@user_time_zone}
             group="priority_available"
           />
         <% end %>
@@ -63,6 +65,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            user_time_zone={@user_time_zone}
             group="date_available"
           />
         <% end %>
@@ -77,6 +80,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            user_time_zone={@user_time_zone}
             group="upcoming"
           />
         <% end %>
@@ -91,6 +95,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
             module={PriorityContainer}
             assignment_list={assignment_list}
             connected={@connected}
+            user_time_zone={@user_time_zone}
             group="completed"
           />
         <% end %>
