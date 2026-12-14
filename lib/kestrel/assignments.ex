@@ -98,15 +98,19 @@ defmodule Kestrel.Assignments do
 
     priority_list =
       priority_raw
-      |> Enum.group_by(fn a -> "available-by-priority-#{trunc(a.priority)}" end)
+      |> Enum.group_by(fn a -> trunc(a.priority) end)
+      |> Enum.sort_by(fn {k, _v} -> k end)
       |> Enum.map(fn {priority, list} -> {priority, Enum.sort_by(list, & &1.priority)} end)
+      |> Enum.map(fn {k, v} -> {"available-by-priority-#{k}", v} end)
 
     date_list =
       date_raw
-      |> Enum.group_by(fn a -> "available-by-due-date-#{DateTime.to_date(a.due_date)}" end)
-      |> Enum.map(fn {priority, list} ->
-        {priority, Enum.sort_by(list, &{&1.course_code, &1.name})}
+      |> Enum.group_by(fn a -> DateTime.to_date(a.due_date) end)
+      |> Enum.sort_by(fn {k, _v} -> k end, Date)
+      |> Enum.map(fn {date, list} ->
+        {date, Enum.sort_by(list, &{&1.course_code, &1.name})}
       end)
+      |> Enum.map(fn {k, v} -> {"available-by-due-date-#{k}", v} end)
 
     {priority_list, date_list}
   end
@@ -116,7 +120,8 @@ defmodule Kestrel.Assignments do
     |> Enum.filter(fn a ->
       DateTime.compare(a.unlock_date, now) == :gt and a.status_name != "Complete"
     end)
-    |> Enum.group_by(fn a -> "upcoming-#{DateTime.to_date(a.unlock_date)}" end)
+    |> Enum.group_by(fn a -> DateTime.to_date(a.unlock_date) end)
+    |> Enum.sort_by(fn {k, _v} -> k end, Date)
     |> Enum.map(fn {priority, list} ->
       {priority,
        Enum.sort_by(
@@ -125,14 +130,17 @@ defmodule Kestrel.Assignments do
          DateTime
        )}
     end)
+    |> Enum.map(fn {k, v} -> {"upcoming-#{k}", v} end)
   end
 
   def filter_assignments(:completed, assignments, _now) do
     assignments
     |> Enum.filter(fn a -> a.status_name == "Complete" end)
-    |> Enum.group_by(fn a -> "complete-#{DateTime.to_date(a.due_date)}" end)
+    |> Enum.group_by(fn a -> DateTime.to_date(a.due_date) end)
+    |> Enum.sort_by(fn {k, _v} -> k end, Date)
     |> Enum.map(fn {priority, list} ->
       {priority, Enum.sort_by(list, &{&1.course_code, &1.name})}
     end)
+    |> Enum.map(fn {k, v} -> {"complete-#{k}", v} end)
   end
 end
