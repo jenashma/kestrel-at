@@ -4,7 +4,7 @@ defmodule DateShift do
   """
 
   @doc """
-  Shifts time by given number of days. A positive integer returns a future date, while a negative integer returns a past date. Time may be set via date_type to beginning of day by passing :unlock or end of day by passing :due.
+  Only intended to be used for test data creation. Shifts time by given number of days. A positive integer returns a future date, while a negative integer returns a past date. Time may be set via date_type to beginning of day by passing :unlock or end of day by passing :due.
 
   >Date.utc_today() => ~U[2026-01-15]
 
@@ -22,18 +22,14 @@ defmodule DateShift do
     unlock_datetime
   end
 
-  # Creates DateTimes based on PST offset from UTC.
-  defp make_time(date, :due) do
-    date
-    |> Date.shift(day: 1)
-    |> DateTime.new(~T[06:59:00])
-  end
+  defp make_time(date, :due), do: local_to_utc(date, ~T[23:59:00])
+  defp make_time(date, :unlock), do: local_to_utc(date, ~T[00:00:00])
+  defp make_time(date, :now), do: local_to_utc(date, ~T[19:34:56])
+  defp make_time(date, :morning), do: local_to_utc(date, ~T[09:00:00])
 
-  defp make_time(date, :unlock) do
-    DateTime.new(date, ~T[07:00:00])
-  end
-
-  defp make_time(date, :now) do
-    DateTime.new(date, ~T[19:34:56])
+  defp local_to_utc(date, time) do
+    with {:ok, local} <- DateTime.new(date, time, "America/Chicago") do
+      DateTime.shift_zone(local, "Etc/UTC")
+    end
   end
 end
