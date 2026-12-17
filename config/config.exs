@@ -46,7 +46,7 @@ config :esbuild,
 
 # Configure tailwind (the version is required)
 config :tailwind,
-  version: "3.4.3",
+  version: "4.3.5",
   kestrel: [
     args: ~w(
       --config=tailwind.config.js

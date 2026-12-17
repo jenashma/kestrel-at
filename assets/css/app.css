@@ -1,10 +1,9 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/kestrel_web";
 
-/* This file is for your main application CSS */
-
-:root {
+@theme {
     --bg-base: #2b3339;
     --bg-surface: #323c41;
     --bg-border: #4a555b;
