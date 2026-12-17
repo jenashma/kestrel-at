@@ -14,8 +14,8 @@ defmodule KestrelWeb.PriorityContainer do
   """
   def render(assigns) do
     ~H"""
-    <div id={@id} class="priority_container">
-      <div id={"#{@group}_#{@id}"} class="group_container">
+    <div id={@id} class="flex flex-col items-start m-4 p-4 border-2 rounded-[10px] border-river-bed">
+      <div id={"#{@group}_#{@id}"} class="flex flex-wrap items-start">
         <.live_component
           :for={a <- @assignment_list}
           id={a.id}

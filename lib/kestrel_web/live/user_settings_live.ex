@@ -5,13 +5,13 @@ defmodule KestrelWeb.UserSettingsLive do
 
   def render(assigns) do
     ~H"""
-    <.header class="text-center">
+    <.header class="text-center mt-4">
       Account Settings
       <:subtitle>Manage your account email address and password settings</:subtitle>
     </.header>
 
-    <div class="space-y-12 divide-y">
-      <div>
+    <div class="space-y-12 w-100 text-center">
+      <div class="pb-5">
         <.simple_form
           for={@email_form}
           id="email_form"

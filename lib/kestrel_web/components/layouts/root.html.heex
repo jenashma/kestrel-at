@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="[scrollbar-gutter:stable]">
+<html lang="en" class="[scrollbar-gutter:stable] bg-gunmetal">
   <head>
     <meta charset="utf-8" />
+    <title>Kestrel Assignment Tracker</title>
+    <link rel="icon" type="image/png" sizes="32x32" href={~p"/favicon.png"} />
     <meta name="csrf-token" content={get_csrf_token()} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
-    <%!-- TODO: Remove the 3 links to the Google font. --%>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,15 +17,15 @@
     </script>
   </head>
   <body>
-    <ul class="relative z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
+    <ul class="relative z-10 flex items-center pb-1 gap-4 px-4 sm:px-6 lg:px-8 justify-center bg-river-bed">
       <%= if @current_user do %>
-        <li class="text-[0.8125rem] leading-6 text-zinc-900">
+        <li class="text-[0.8125rem] leading-6 text-accent-wheat">
           {@current_user.email}
         </li>
         <li>
           <.link
             href={~p"/users/settings"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Settings
           </.link>
@@ -33,7 +34,7 @@
           <.link
             href={~p"/users/log_out"}
             method="delete"
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Log out
           </.link>
@@ -42,7 +43,7 @@
         <li>
           <.link
             href={~p"/users/register"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Register
           </.link>
@@ -50,7 +51,7 @@
         <li>
           <.link
             href={~p"/users/log_in"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Log in
           </.link>

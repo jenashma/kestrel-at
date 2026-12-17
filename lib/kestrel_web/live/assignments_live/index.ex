@@ -42,8 +42,8 @@ defmodule KestrelWeb.AssignmentsLive.Index do
 
   def render(assigns) do
     ~H"""
-    <div id="assignment_list">
-      <h2>Available Now</h2>
+    <div id="assignment_list" class="flex flex-col justify-start max-w-[1300px]">
+      <h2 class="text-trail-dust text-center m-1 mt-3.5 text-3xl">Available Now</h2>
       
       <div id="priority_available_list">
         <%= for {id, assignment_list} <- @available_by_priority do %>
@@ -71,7 +71,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
         <% end %>
       </div>
       
-      <h2>Upcoming</h2>
+      <h2 class="text-trail-dust text-center m-4 text-3xl">Upcoming</h2>
       
       <div id="upcoming_list">
         <%= for {id, assignment_list} <- @upcoming do %>
@@ -86,7 +86,7 @@ defmodule KestrelWeb.AssignmentsLive.Index do
         <% end %>
       </div>
       
-      <h2>Completed</h2>
+      <h2 class="text-trail-dust text-center m-4 text-3xl">Completed</h2>
       
       <div id="completed_list">
         <%= for {id, assignment_list} <- @completed do %>
