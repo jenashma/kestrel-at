@@ -202,9 +202,12 @@ defmodule KestrelWeb.CoreComponents do
   def simple_form(assigns) do
     ~H"""
     <.form :let={f} for={@for} as={@as} {@rest}>
-      <div class="mt-10 space-y-8 bg-white">
+      <div class="mt-10 space-y-8 bg-gunmetal justify-items-center">
         {render_slot(@inner_block, f)}
-        <div :for={action <- @actions} class="mt-2 flex items-center justify-between gap-6">
+        <div
+          :for={action <- @actions}
+          class="mt-2 flex items-center justify-between gap-6 text-accent-wheat"
+        >
           {render_slot(action, f)}
         </div>
       </div>
@@ -231,8 +234,8 @@ defmodule KestrelWeb.CoreComponents do
     <button
       type={@type}
       class={[
-        "phx-submit-loading:opacity-75 rounded-lg bg-zinc-900 hover:bg-zinc-700 py-2 px-3",
-        "text-sm font-semibold leading-6 text-white active:text-white/80",
+        "phx-submit-loading:opacity-75 rounded-lg bg-river-bed hover:bg-zinc-700 py-2 px-3",
+        "text-sm font-semibold leading-6 text-accent-wheat active:text-accent-coral",
         @class
       ]}
       {@rest}
@@ -310,7 +313,7 @@ defmodule KestrelWeb.CoreComponents do
 
     ~H"""
     <div>
-      <label class="flex items-center gap-4 text-sm leading-6 text-zinc-600">
+      <label class="flex items-center gap-4 text-sm leading-6 text-accent-wheat">
         <input type="hidden" name={@name} value="false" disabled={@rest[:disabled]} />
         <input
           type="checkbox"
@@ -318,7 +321,7 @@ defmodule KestrelWeb.CoreComponents do
           name={@name}
           value="true"
           checked={@checked}
-          class="rounded border-zinc-300 text-zinc-900 focus:ring-0"
+          class="rounded border-accent-mist text-accent-wheat focus:ring-0"
           {@rest}
         />
         {@label}
@@ -335,7 +338,7 @@ defmodule KestrelWeb.CoreComponents do
       <select
         id={@id}
         name={@name}
-        class="mt-2 block w-full rounded-md border border-gray-300 bg-white shadow-sm focus:border-zinc-400 focus:ring-0 sm:text-sm"
+        class="mt-2 block w-full rounded-md border border-accent-mist bg-gunmetal shadow-sm focus:border-accent-coral focus:ring-0 sm:text-sm"
         multiple={@multiple}
         {@rest}
       >
@@ -355,7 +358,7 @@ defmodule KestrelWeb.CoreComponents do
         id={@id}
         name={@name}
         class={[
-          "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6 min-h-[6rem]",
+          "mt-2 block w-full rounded-lg text-accent-wheat focus:ring-0 sm:text-sm sm:leading-6 min-h-[6rem]",
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
         ]}
@@ -377,9 +380,9 @@ defmodule KestrelWeb.CoreComponents do
         id={@id}
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
-          "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-          @errors == [] && "border-zinc-300 focus:border-zinc-400",
-          @errors != [] && "border-rose-400 focus:border-rose-400"
+          "mt-0.5 pl-1.5 block min-w-60 rounded-lg text-accent-wheat bg-river-bed focus:ring-2 focus:ring-accent-mist sm:text-sm sm:leading-6 autofill:shadow-gunmetal autofill:[-webkit-text-accent-wheat]",
+          @errors == [] && "border-accent-mist focus:border-accent-mist",
+          @errors != [] && "border-accent-coral focus:border-accent-coral"
         ]}
         {@rest}
       />
@@ -396,7 +399,7 @@ defmodule KestrelWeb.CoreComponents do
 
   def label(assigns) do
     ~H"""
-    <label for={@for} class="block text-sm font-semibold leading-6 text-zinc-800">
+    <label for={@for} class="block text-sm font-semibold leading-6 text-accent-wheat">
       {render_slot(@inner_block)}
     </label>
     """
@@ -429,10 +432,10 @@ defmodule KestrelWeb.CoreComponents do
     ~H"""
     <header class={[@actions != [] && "flex items-center justify-between gap-6", @class]}>
       <div>
-        <h1 class="text-lg font-semibold leading-8 text-zinc-800">
+        <h1 class="text-lg font-semibold leading-8 text-accent-wheat">
           {render_slot(@inner_block)}
         </h1>
-        <p :if={@subtitle != []} class="mt-2 text-sm leading-6 text-zinc-600">
+        <p :if={@subtitle != []} class="mt-2 text-sm leading-6 text-accent-wheat">
           {render_slot(@subtitle)}
         </p>
       </div>

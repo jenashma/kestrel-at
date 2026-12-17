@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="[scrollbar-gutter:stable]">
+<html lang="en" class="[scrollbar-gutter:stable] bg-gunmetal">
   <head>
     <meta charset="utf-8" />
     <title>Kestrel Assignment Tracker</title>
@@ -17,15 +17,15 @@
     </script>
   </head>
   <body>
-    <ul class="relative z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
+    <ul class="relative z-10 flex items-center pb-1 gap-4 px-4 sm:px-6 lg:px-8 justify-center bg-river-bed">
       <%= if @current_user do %>
-        <li class="text-[0.8125rem] leading-6 text-zinc-900">
+        <li class="text-[0.8125rem] leading-6 text-accent-wheat">
           {@current_user.email}
         </li>
         <li>
           <.link
             href={~p"/users/settings"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Settings
           </.link>
@@ -34,7 +34,7 @@
           <.link
             href={~p"/users/log_out"}
             method="delete"
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Log out
           </.link>
@@ -43,7 +43,7 @@
         <li>
           <.link
             href={~p"/users/register"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Register
           </.link>
@@ -51,7 +51,7 @@
         <li>
           <.link
             href={~p"/users/log_in"}
-            class="text-[0.8125rem] leading-6 text-zinc-900 font-semibold hover:text-zinc-700"
+            class="text-[0.8125rem] leading-6 text-accent-wheat font-semibold hover:text-accent-coral"
           >
             Log in
           </.link>
